@@ -1,0 +1,29 @@
+IBM Quantum Composer for Quantum Gates
+
+- Syntax code: Qiskit (Python) or OpenQasm used on IBM
+- Not gate, Hadamard Gate
+- Z-gate: no effect on 0 state but applies a phase (negative) on 1 state
+- Two-qubit gates:
+  - CNOT gate:
+    - If control qubit is 1, apply a NOT on target qubit
+- First qubit from the top in IBM is indexed at the lowest significant bit in the Statevector display on IBM Composer
+- Measurement operation measures the qubit and pushes the result into a classical bit
+- You can create entanglement by for example H -> CNOT
+- Grover's Algorithm:
+  - Satisfiability Problem -
+    - F() is a logic function with variables a, b, c, …
+    - What values of (a, b, c, …) will F() eval to True?
+  - Logic:
+    - Conditional statement -
+      - X -> y: means if x is true, y is true; otherwise bets are off
+      - Can be rewritten as f = X V y
+  - Grover: Oracle + Diffusion steps
+    - Oracle: applies negative to the good group of states in the phase
+    - Diffusion: Amplifies
+      - Basically a reflection of the state w.r.t. the initial superposition state
+      - After changing the basis to initial |s> and orthogonal |s^T>
+      - Flip the sign of the orthogonal part
+      - CZ - Control Z gate - is a symmetrical gate as Z only applied phase reversal if the bit is a one. So basically, this gate works only if both are 1s.
+      - Multi-Control-Z gate:
+        - MCZ(x0,x1,x2,…, xN) -> apply Z on xN only if all x0 to xN-1 are all 1s
+        - Same can be made for the zeros state by using X gates, MCZ, and then X gate back
